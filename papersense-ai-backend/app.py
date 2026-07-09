@@ -29,12 +29,9 @@ def health():
     """Cek config terbaca dengan benar (tidak manggil Roboflow)."""
     return jsonify({
         "status": "ok",
-        "roboflow_mode": roboflow_client.ROBOFLOW_MODE,
         "roboflow_key_set": bool(roboflow_client.ROBOFLOW_API_KEY),
-        "roboflow_project": roboflow_client.ROBOFLOW_PROJECT,
-        "roboflow_version": roboflow_client.ROBOFLOW_VERSION,
         "roboflow_workspace": roboflow_client.ROBOFLOW_WORKSPACE,
-        "roboflow_workflow_id": roboflow_client.ROBOFLOW_WORKFLOW_ID,
+        "roboflow_project": roboflow_client.ROBOFLOW_PROJECT,
     })
 
 
@@ -52,7 +49,6 @@ def health_roboflow():
         return jsonify({
             "status": "ok",
             "reachable": True,
-            "mode": roboflow_client.ROBOFLOW_MODE,
             "raw_predictions_count": len(result.get("predictions", [])),
         })
     except roboflow_client.RoboflowConfigError as e:
